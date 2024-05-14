@@ -1,30 +1,7 @@
 import { type PublicKernelRequest, PublicKernelType } from '@aztec/circuit-types';
-import type {
-  CircuitName,
-  CircuitProvingStats,
-  CircuitSimulationStats,
-  CircuitWitnessGenerationStats,
-} from '@aztec/circuit-types/stats';
+import type { CircuitName, CircuitProvingStats, CircuitWitnessGenerationStats } from '@aztec/circuit-types/stats';
 import { type Logger } from '@aztec/foundation/log';
 import { type ServerProtocolArtifact } from '@aztec/noir-protocol-circuits-types';
-
-export function emitCircuitSimulationStats(
-  circuitName: CircuitName,
-  duration: number,
-  inputSize: number,
-  outputSize: number,
-  logger: Logger,
-) {
-  const stats: CircuitSimulationStats = {
-    eventName: 'circuit-simulation',
-    circuitName,
-    inputSize,
-    outputSize,
-    duration,
-  };
-
-  logger.debug('Circuit simulation stats', stats);
-}
 
 export function emitCircuitWitnessGenerationStats(
   circuitName: CircuitName,
