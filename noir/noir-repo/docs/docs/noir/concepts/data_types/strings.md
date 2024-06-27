@@ -17,10 +17,9 @@ sidebar_position: 3
 The string type is a fixed length value defined with `str<N>`.
 
 You can use strings in `assert()` functions or print them with
-`println()`. See more about [Logging](../../standard_library/logging).
+`println()`. See more about [Logging](../../standard_library/logging.md).
 
 ```rust
-use dep::std;
 
 fn main(message : pub str<11>, hex_as_string : str<4>) {
     println(message);
