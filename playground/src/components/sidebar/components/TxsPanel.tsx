@@ -3,12 +3,14 @@ import { useContext, useEffect, useState } from 'react';
 import { AztecContext } from '../../../aztecEnv';
 import Typography from '@mui/material/Typography';
 import { convertFromUTF8BufferAsString, formatFrAsString } from '../../../utils/conversion';
-import { type ContractFunctionInteractionTx } from '../../../utils/txs';
+import { type UserTx } from '../../../utils/txs';
 import { TxHash } from '@aztec/aztec.js';
+import Divider from '@mui/material/Divider';
 
 const txPanel = css({
   width: '100%',
   backgroundColor: 'var(--mui-palette-primary-main)',
+  minHeight: '75px',
   maxHeight: '30vh',
   overflowY: 'auto',
   borderRadius: '0.5rem',
@@ -33,16 +35,16 @@ export function TxsPanel({ ...props }) {
     const refreshTransactions = async () => {
       const txsPerContract = await walletDB.retrieveTxsPerContract(currentContractAddress);
       const txHashes = txsPerContract.map(txHash => TxHash.fromString(convertFromUTF8BufferAsString(txHash)));
-      const txs: ContractFunctionInteractionTx[] = await Promise.all(
+      const txs: UserTx[] = await Promise.all(
         txHashes.map(async txHash => {
           const txData = await walletDB.retrieveTxData(txHash);
           return {
             contractAddress: currentContractAddress,
             txHash: txData.txHash,
             status: convertFromUTF8BufferAsString(txData.status),
-            fnName: convertFromUTF8BufferAsString(txData.fnName),
+            name: convertFromUTF8BufferAsString(txData.name),
             date: parseInt(convertFromUTF8BufferAsString(txData.date)),
-          } as ContractFunctionInteractionTx;
+          } as UserTx;
         }),
       );
       txs.sort((a, b) => (b.date >= a.date ? -1 : 1));
@@ -63,25 +65,33 @@ export function TxsPanel({ ...props }) {
   }, [currentContractAddress, currentTx]);
 
   return (
-    <div css={txPanel} {...props}>
-      {transactions.map(tx => (
-        <div css={txData} key={tx.txHash ?? ''}>
-          <div css={{ display: 'flex' }}>
-            <Typography variant="body2">
-              {tx.txHash ? formatFrAsString(tx.txHash.toString()) : '()'}
-              &nbsp;-&nbsp;
-            </Typography>
-            <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
-              {tx.receipt ? tx.receipt.status.toUpperCase() : tx.status.toUpperCase()}
-              &nbsp;
-              {tx.receipt && tx.receipt.status === 'error' ? tx.receipt.error : tx.error}
-            </Typography>
+    <>
+      {currentContractAddress && (
+        <>
+          <Typography variant="overline">Transactions</Typography>
+          <Divider sx={{ marginBottom: '0.5rem' }} />
+          <div css={txPanel} {...props}>
+            {transactions.map(tx => (
+              <div css={txData} key={tx.txHash ?? ''}>
+                <div css={{ display: 'flex' }}>
+                  <Typography variant="body2">
+                    {tx.txHash ? formatFrAsString(tx.txHash.toString()) : '()'}
+                    &nbsp;-&nbsp;
+                  </Typography>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
+                    {tx.receipt ? tx.receipt.status.toUpperCase() : tx.status.toUpperCase()}
+                    &nbsp;
+                    {tx.receipt && tx.receipt.status === 'error' ? tx.receipt.error : tx.error}
+                  </Typography>
+                </div>
+                <Typography variant="body2">
+                  {tx.name}@{formatFrAsString(tx.contractAddress.toString())}
+                </Typography>
+              </div>
+            ))}
           </div>
-          <Typography variant="body2">
-            {tx.fnName}@{formatFrAsString(tx.contractAddress.toString())}
-          </Typography>
-        </div>
-      ))}
-    </div>
+        </>
+      )}
+    </>
   );
 }

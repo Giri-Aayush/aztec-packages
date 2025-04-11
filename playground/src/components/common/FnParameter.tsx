@@ -55,7 +55,8 @@ export function FunctionParameter({
       setLoading(true);
       const accountAliases = await walletDB.listAliases('accounts');
       const contractAliases = await walletDB.listAliases('contracts');
-      setAliasedAddresses(parseAliasedBuffersAsString([...accountAliases, ...contractAliases]));
+      const senderAliases = await walletDB.listAliases('senders');
+      setAliasedAddresses(parseAliasedBuffersAsString([...accountAliases, ...contractAliases, ...senderAliases]));
       setLoading(false);
     };
     if (walletDB) {
@@ -81,7 +82,7 @@ export function FunctionParameter({
           onOpen={handleOpen}
           loading={loading}
           fullWidth
-          sx={{ width: '226px' }}
+          sx={{ width: '100%', minWidth: '226px' }}
           css={css}
           renderInput={params => (
             <TextField
