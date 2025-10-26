@@ -1,7 +1,10 @@
-#ifndef DISABLE_AZTEC_VM
+#pragma once
 #include <filesystem>
 
 namespace bb {
+
+// Global flag indicating AVM support is available
+extern const bool avm_enabled;
 
 /**
  * @brief Writes an avm proof and corresponding (incomplete) verification key to files.
@@ -42,4 +45,3 @@ bool avm_verify(const std::filesystem::path& proof_path,
 void avm_simulate(const std::filesystem::path& inputs_path);
 
 } // namespace bb
-#endif

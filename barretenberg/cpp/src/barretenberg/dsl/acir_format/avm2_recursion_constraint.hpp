@@ -4,7 +4,6 @@
 // external_2:  { status: not started, auditors: [], date: YYYY-MM-DD }
 // =====================
 
-#ifndef DISABLE_AZTEC_VM
 #pragma once
 
 #include "barretenberg/dsl/acir_format/honk_recursion_constraint.hpp"
@@ -23,5 +22,3 @@ create_avm2_recursion_constraints_goblin(Builder& builder,
                                          bool has_valid_witness_assignments);
 
 } // namespace acir_format
-
-#endif // DISABLE_AZTEC_VM
