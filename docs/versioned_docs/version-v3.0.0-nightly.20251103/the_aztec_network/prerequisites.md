@@ -50,7 +50,9 @@ Both options below must be connected to Sepolia testnet, as the Aztec testnet ru
 :::
 
 **Options:**
+
 1. **Run your own L1 node** (recommended for best performance):
+
    - Better performance and lower latency
    - No rate limiting or request throttling
    - Greater reliability and uptime control
@@ -71,6 +73,7 @@ Your L1 endpoints must support high throughput to avoid degraded node performanc
 For nodes participating in the P2P network (full nodes, sequencers, provers), proper port configuration is essential:
 
 **Required steps:**
+
 1. Configure your router to forward both UDP and TCP traffic on your P2P port (default: 40400) to your node's local IP address
 2. Ensure your firewall allows traffic on the required ports:
    - P2P port: 40400 (default, both TCP and UDP)
@@ -101,6 +104,7 @@ If port forwarding isn't properly configured, your node may not be able to parti
 ### Auto-Updates
 
 The auto-update functionality is critical for network coordination and enables:
+
 - Configuration updates across all nodes
 - Automated image updates via controlled shutdowns
 - Rapid hot-fix deployment
@@ -117,14 +121,17 @@ There are two methods to run Aztec nodes, each with different additional require
 Run nodes directly on your host using the Aztec CLI tools.
 
 **Best for:**
+
 - Quick setup and testing
 - Full nodes
 - Development environments
 
 **Additional requirements:**
+
 - Aztec toolchain installation
 
 **Used by:**
+
 - [Full node guide](./setup/running_a_node.md)
 
 ### Method 2: Docker Compose Method
@@ -132,19 +139,23 @@ Run nodes directly on your host using the Aztec CLI tools.
 Run nodes using Docker containers managed by Docker Compose.
 
 **Best for:**
+
 - Production deployments
 - Sequencer nodes
 - Prover nodes
 - Multi-container setups
 
 **Additional requirements:**
+
 - Docker Compose
 - Watchtower (for auto-updates)
 
 **Does NOT require:**
+
 - Aztec toolchain
 
 **Used by:**
+
 - [Full node guide](./setup/running_a_node.md)
 - [Sequencer guide](./setup/sequencer_management)
 - [Prover guide](./setup/running_a_prover.md)
@@ -180,7 +191,7 @@ source ~/.bashrc
 Install the correct version for the current testnet:
 
 ```bash
-aztec-up v2.0.2
+aztec-up v2.0.4
 ```
 
 Verify the version:
@@ -210,7 +221,7 @@ docker run -d \
   containrrr/watchtower
 ```
 
-**Note:** The Docker Compose method pulls the Aztec node software directly from the `aztecprotocol/aztec:2.0.2` Docker image. You do NOT need to install the Aztec toolchain on your host machine.
+**Note:** The Docker Compose method pulls the Aztec node software directly from the `aztecprotocol/aztec:2.0.4` Docker image. You do NOT need to install the Aztec toolchain on your host machine.
 
 ## Next Steps
 

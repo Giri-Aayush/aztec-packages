@@ -67,7 +67,7 @@ Private key for sending block proposals to L1. This account needs ETH funding to
 
 - **Format**: Array of Ethereum private keys
 - **Default**: Uses attester key if not specified
-**Rule of thumb**: Ensure every publisher account maintains at least 0.1 ETH per attester account it serves. This balance allows the selected publisher to successfully post transactions when chosen.
+  **Rule of thumb**: Ensure every publisher account maintains at least 0.1 ETH per attester account it serves. This balance allows the selected publisher to successfully post transactions when chosen.
 
 :::tip
 If you're using the same key for both attester and publisher, you can omit the `publisher` field entirely from your keystore.
@@ -133,6 +133,7 @@ Replace the placeholder values with your actual keys and addresses generated in 
 Publisher accounts submit block proposals to L1. Each publisher operates independently, and the system does not retry with another publisher if a transaction fails due to insufficient funds.
 
 **Examples**:
+
 - 3 attesters with 1 publisher → Maintain ≥ 0.3 ETH in that publisher account
 - 3 attesters with 2 publishers → Maintain ≥ 0.15 ETH in each publisher account (0.3 ETH total)
 
@@ -166,7 +167,7 @@ Create a `docker-compose.yml` file in your `aztec-sequencer` directory:
 ```yaml
 services:
   aztec-sequencer:
-    image: "aztecprotocol/aztec:2.0.2"
+    image: "aztecprotocol/aztec:2.0.4"
     container_name: "aztec-sequencer"
     ports:
       - ${AZTEC_PORT}:${AZTEC_PORT}
@@ -251,6 +252,7 @@ After your sequencer node is set up and running, you must register it with the n
 Complete the onboarding process at [testnet.aztec.network](https://testnet.aztec.network) using zkPassport.
 
 This process will:
+
 1. Verify your identity using zkPassport
 2. Register your sequencer's attester address with the network
 3. Add you to the sequencer set once approved
@@ -293,6 +295,7 @@ cast call [ROLLUP_ADDRESS] "getAttesterView(address)" [ATTESTER_ADDRESS] --rpc-u
 ```
 
 This returns an `AttesterView` struct containing:
+
 1. **status** - The sequencer's current status (see Status Codes below)
 2. **effectiveBalance** - The sequencer's effective stake balance
 3. **exit** - Exit information (if the sequencer is exiting)
@@ -300,16 +303,17 @@ This returns an `AttesterView` struct containing:
 
 #### Status Codes
 
-| Status | Name | Meaning |
-| ------ | ---- | ------- |
-| 0 | NONE | The sequencer does not exist in the sequencer set |
-| 1 | VALIDATING | The sequencer is currently active and participating in consensus |
-| 2 | ZOMBIE | The sequencer is not active (balance fell below ejection threshold, possibly due to slashing) but still has funds in the system |
-| 3 | EXITING | The sequencer has initiated withdrawal and is in the exit delay period |
+| Status | Name       | Meaning                                                                                                                         |
+| ------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| 0      | NONE       | The sequencer does not exist in the sequencer set                                                                               |
+| 1      | VALIDATING | The sequencer is currently active and participating in consensus                                                                |
+| 2      | ZOMBIE     | The sequencer is not active (balance fell below ejection threshold, possibly due to slashing) but still has funds in the system |
+| 3      | EXITING    | The sequencer has initiated withdrawal and is in the exit delay period                                                          |
 
 ### Performance Monitoring
 
 Track your sequencer's performance by monitoring:
+
 - **Effective balance** - Should remain above the ejection threshold
 - **Status** - Should be VALIDATING for active participation
 - **Attestation rate** - How many attestations you've successfully submitted
@@ -329,6 +333,7 @@ Information about the exit process will be added when the mechanism is finalized
 **Issue**: Your node cannot connect to peers.
 
 **Solutions**:
+
 - Verify your external IP address matches the `P2P_IP` setting
 - Check firewall rules on your router and local machine
 - Test connectivity using: `nc -zv [your-ip] 40400`
@@ -338,6 +343,7 @@ Information about the exit process will be added when the mechanism is finalized
 **Issue**: Your node is not synchronizing with the network.
 
 **Solutions**:
+
 - Check L1 endpoint connectivity
 - Verify both execution and consensus clients are fully synced
 - Review logs for specific error messages
@@ -348,6 +354,7 @@ Information about the exit process will be added when the mechanism is finalized
 **Issue**: Keystore not loading or errors about invalid keys.
 
 **Solutions**:
+
 - Ensure `keystore.json` is properly formatted
 - Verify private keys are valid Ethereum private keys
 - Check file permissions on the keys directory
@@ -357,6 +364,7 @@ Information about the exit process will be added when the mechanism is finalized
 **Issue**: Container won't start or crashes.
 
 **Solutions**:
+
 - Ensure Docker and Docker Compose are up to date
 - Check disk space availability
 - Verify the `.env` file is properly formatted
