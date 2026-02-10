@@ -10,7 +10,7 @@ sidebar_position: 1000
 *This documentation is auto-generated from the `bb` CLI help output.*
 
 
-*Generated: Mon 09 Feb 2026 04:50:18 UTC*
+*Generated: Tue 10 Feb 2026 04:53:05 UTC*
 
 *Command: `bb`*
 
