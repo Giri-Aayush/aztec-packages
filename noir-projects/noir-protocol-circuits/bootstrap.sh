@@ -55,8 +55,8 @@ function compile {
   local program_hash_cmd="$NARGO check --package $name --silence-warnings --show-program-hash | cut -d' ' -f2"
   # echo_stderr $program_hash_cmd
   local program_hash=$(dump_fail "$program_hash_cmd")
-  echo_stderr "Hash preimage: $NOIR_HASH-$program_hash"
-  local hash=$(hash_str "$NOIR_HASH-$program_hash" $(cache_content_hash "^noir-projects/noir-protocol-circuits/bootstrap.sh"))
+  echo_stderr "Hash preimage: $NOIR_HASH-$program_hash-$circuits_hash"
+  local hash=$(hash_str "$NOIR_HASH-$program_hash-$circuits_hash" $(cache_content_hash "^noir-projects/noir-protocol-circuits/bootstrap.sh"))
 
   if ! cache_download circuit-$hash.tar.gz 1>&2; then
     SECONDS=0
