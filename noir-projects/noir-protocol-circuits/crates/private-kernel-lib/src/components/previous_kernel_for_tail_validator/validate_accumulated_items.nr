@@ -33,6 +33,17 @@ pub fn validate_accumulated_items(
     // L2 to L1 messages within the claimed length are guaranteed to have non empty contract address, which will be exposed to public.
     assert_trimmed_array(l2_to_l1_msgs, |msg| msg.expose_to_public().is_empty());
 
+    // The check for "denseness" (non-emptiness) of private logs is different from the check for
+    // emptiness, for efficiency reasons, so we perform distinct checks (dense & trimmed) here.
+    // The tx base rollups add logs to the blob data by looking at their `.lengths`. So we only need to
+    // check that the first `.length` logs have non-zero length. It wouldn't matter if all the
+    // fields within those non-zero-length logs were 0s (although that's not possible for private
+    // logs, because the reset circuit silos the first field).
+    // And for the logs beyond the claimed `.length`, not only do they each need to have 0 length,
+    // they also need to be empty (even though the tx base rollups won't add the logs to blob data
+    // if the length is 0) since the extra fields would have had to be stored/broadcasted on the
+    // sequencer/prover side, which would have been extra work for them which they wouldn't have
+    // been paid for because we don't charge for logs with 0 length.
     assert_dense_array(private_logs, |log| log.innermost().log.length != 0);
     assert_trimmed_array(private_logs, |log| log.innermost().log.is_empty());
 
@@ -45,8 +56,9 @@ pub fn validate_accumulated_items(
         |log_hash| log_hash.innermost().is_empty(),
     );
 
-    // For `public_call_requests`, we only need to ensure that the trimmed items are nullish. Items emitted from private
-    // functions are guaranteed to be non-empty - their `msg_sender` is either the caller's contract address (which
+    // For `public_call_requests`, we only need to ensure that the trimmed items are nullish (i.e.
+    // we don't need to ensure denseness here). Items emitted from private functions are _guaranteed_
+    // to be non-empty because their `msg_sender` is either the caller's contract address (which
     // cannot be 0) or `NULL_MSG_SENDER_CONTRACT_ADDRESS`.
     // See `private_call_data_validator.nr > validate_public_call_request` for details.
     if is_for_public {
